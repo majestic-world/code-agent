@@ -1,6 +1,6 @@
 // Shows the total prompt-to-yield time and token usage above the editor after
 // the agent finishes a turn, instead of changing the conversation transcript.
-import { Text } from "@oh-my-pi/pi-tui";
+import type { ExtensionTheme } from "@oh-my-pi/pi-coding-agent";
 
 const CUSTOM_TYPE = "local.turn-time";
 const STATUS_KEY = "turn-time";
@@ -29,13 +29,15 @@ function formatTokens(n: number): string {
 }
 
 // Same buckets as omp's own usage row: in = input + cacheWrite, cache = cacheRead.
-function formatLine(d: TurnDetails, icons: { input: string; output: string; cache: string }): string {
-  const parts = [
-    `${icons.input} ${formatTokens(d.input)}`,
-    `${icons.output} ${formatTokens(d.output)}`,
-  ];
-  if (d.cacheRead > 0) parts.push(`${icons.cache} ${formatTokens(d.cacheRead)}`);
-  return parts.join("  ");
+function formatLine(d: TurnDetails, theme: ExtensionTheme): string {
+  const symbols = theme.symbols;
+  const input = symbols.symbol("icon.input") || "in";
+  const output = symbols.symbol("icon.output") || "out";
+  let line = `${formatElapsed(d.elapsedMs)}  ${input} ${formatTokens(d.input)}  ${output} ${formatTokens(d.output)}`;
+  if (d.cacheRead > 0) {
+    line += `  ${symbols.symbol("icon.cache") || "cache"} ${formatTokens(d.cacheRead)}`;
+  }
+  return `${CLOCK_ICON} ${theme.fg("dim", line)}`;
 }
 
 export default function turnTime(pi) {
@@ -87,10 +89,9 @@ export default function turnTime(pi) {
       }
       const details: TurnDetails = { elapsedMs: endedAt - startedAt, ...usage };
       startedAt = undefined;
-      const line = `${formatElapsed(details.elapsedMs)}  ${formatLine(details, ctx.ui.theme.icon)}`;
       ctx.ui.setWidget(
         STATUS_KEY,
-        () => new Text(`${CLOCK_ICON} ${ctx.ui.theme.fg("dim", line)}`, 1, 0),
+        [formatLine(details, ctx.ui.theme)],
         { placement: "aboveEditor" },
       );
     };
@@ -115,9 +116,10 @@ export default function turnTime(pi) {
       const text = typeof message.content === "string"
         ? message.content
         : message.content.filter((c) => c.type === "text").map((c) => c.text).join("");
-      return new Text(theme.fg("dim", text), 1, 0);
+      const rows = text.split(/\r?\n/).map((line) => theme.fg("dim", line));
+      return { render: () => rows };
     }
-    const line = `${formatElapsed(d.elapsedMs)}  ${formatLine(d as TurnDetails, theme.icon)}`;
-    return new Text(`${CLOCK_ICON} ${theme.fg("dim", line)}`, 1, 0);
+    const row = formatLine(d as TurnDetails, theme);
+    return { render: () => [row] };
   });
 }
