@@ -31,48 +31,67 @@ Inicie uma nova sessão do OMP após a atualização.
 
 ## Criar um app ou uma feature
 
-Abra o OMP na pasta do projeto. Para um app novo, use uma pasta vazia. Para uma feature, use a pasta do projeto existente.
+Abra o OMP na pasta do projeto.
 
-1. **Explore a ideia.** Descreva o objetivo, o público, as funcionalidades e as restrições conhecidas:
+- **App novo:** use uma pasta vazia.
+- **Feature:** use a pasta do projeto existente.
 
-   ```text
-   /skill:egm-brainstorm Quero criar um app de controle de despesas pessoais, com cadastro de gastos, categorias e resumo mensal. Deve funcionar no navegador.
-   ```
+### Passo 1: explore a ideia
 
-   Responda às perguntas e revise o arquivo `concepts_brief.md` gerado. Para uma feature, descreva a mudança desejada e seu contexto no projeto.
+Descreva o objetivo, o público, as funcionalidades e as restrições conhecidas:
 
-2. **Crie a especificação.**
+```text
+/skill:egm-brainstorm Quero criar um app de controle de despesas pessoais, com cadastro de gastos, categorias e resumo mensal. Deve funcionar no navegador.
+```
 
-   ```text
-   /skill:egm-draft
-   ```
+Responda às perguntas e revise o arquivo `concepts_brief.md` gerado.
 
-   Revise as seções com o agente e anote o caminho do documento gerado.
+> **Feature:** descreva a mudança desejada e seu contexto no projeto.
 
-3. **Revise a especificação.** Use o caminho informado na etapa anterior:
+### Passo 2: crie a especificação
 
-   ```text
-   /skill:egm-review caminho/do/documento.md
-   ```
+```text
+/skill:egm-draft
+```
 
-   Escolha o modo de revisão, avalie os apontamentos e decida quais mudanças aplicar. A revisão usa subagentes com contexto novo; ela não substitui testes nem revisão humana.
+Revise as seções com o agente e anote o caminho do documento gerado.
 
-4. **Implemente.** Após aprovar a especificação, peça ao agente:
+### Passo 3: revise a especificação
 
-   ```text
-   Implemente o app conforme caminho/do/documento.md. Execute as verificações adequadas e informe os resultados.
-   ```
+Use o caminho informado no passo anterior:
 
-   Para uma feature, substitua “o app” por “a feature”. Revise o código e os resultados antes de aceitar as alterações.
+```text
+/skill:egm-review caminho/do/documento.md
+```
+
+Escolha o modo de revisão, avalie os apontamentos e decida quais mudanças aplicar.
+
+> **Atenção:** a revisão usa subagentes com contexto novo. Ela não substitui testes nem revisão humana.
+
+### Passo 4: implemente
+
+Após aprovar a especificação, peça ao agente:
+
+```text
+Implemente o app conforme caminho/do/documento.md. Execute as verificações adequadas e informe os resultados.
+```
+
+Revise o código e os resultados antes de aceitar as alterações.
+
+> **Feature:** substitua “o app” por “a feature” no pedido.
 
 ## Comandos adicionais
 
-- `/skill:egm-resolve`: avalia e ajuda a resolver apontamentos de revisão.
-- `/skill:egm-bootstrap`: cria ou atualiza documentação para entender um projeto existente; revise os arquivos gerados.
-- `/skill:egm-drift-report`: compara a documentação de design com o código para identificar divergências.
+| Comando | Para que serve |
+| --- | --- |
+| `/skill:egm-resolve` | Avalia e ajuda a resolver apontamentos de revisão. |
+| `/skill:egm-bootstrap` | Cria ou atualiza documentação para entender um projeto existente. Revise os arquivos gerados. |
+| `/skill:egm-drift-report` | Compara a documentação de design com o código para identificar divergências. |
 
 As skills podem ser usadas separadamente. Para mudanças pequenas e claras, o fluxo completo pode ser desnecessário.
 
 ## Limitação no OMP
 
-Segundo a [documentação de compatibilidade](https://github.com/google/elephant-goldfish-model/blob/main/docs/harnesses.md), as sete skills e os nove agentes foram verificados pela comunidade no OMP 18.12.6. O fluxo completo ainda não tem testes automatizados no OMP.
+Segundo a [documentação de compatibilidade](https://github.com/google/elephant-goldfish-model/blob/main/docs/harnesses.md), as sete skills e os nove agentes foram verificados pela comunidade no OMP 18.12.6.
+
+O fluxo completo ainda não tem testes automatizados no OMP.
